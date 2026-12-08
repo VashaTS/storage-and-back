@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -159,17 +159,17 @@ public class GuideBookScreen extends Screen {
 	private void updateButtons() {
 		int index = this.contents.indexOf(this.location);
 		if (this.prevButton != null) {
-			this.prevButton.visible = index > 0;
-			this.nextButton.visible = index < this.contents.readingOrder().size() - 1;
+			this.prevButton.setVisible(index > 0);
+			this.nextButton.setVisible(index < this.contents.readingOrder().size() - 1);
 		}
 	}
 
 	private void pageSound() {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 	}
 
 	private void clickSound() {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 	}
 
 	@Override
@@ -178,9 +178,11 @@ public class GuideBookScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, BOOK_W, BOOK_H, TEX, TEX);
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		final int mouseX = graphics.mouseX();
+		final int mouseY = graphics.mouseY();
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, BOOK_W, BOOK_H, TEX, TEX);
 		this.hotspots.clear();
 		switch (this.location.section()) {
 			case INDEX -> this.drawIndex(graphics, mouseX, mouseY);
@@ -380,7 +382,7 @@ public class GuideBookScreen extends Screen {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(2.0F, 2.0F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, RESULT_U, WIDGET_V, SLOT, SLOT, TEX, TEX);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, RESULT_U, WIDGET_V, SLOT, SLOT, TEX, TEX);
 		graphics.item(stack, 1, 1);
 		graphics.pose().popMatrix();
 		this.hotspots.add(new Hotspot(x, y, LARGE_ICON, LARGE_ICON, null, stack, null));
@@ -498,7 +500,7 @@ public class GuideBookScreen extends Screen {
 		}
 		int arrowX = gridX + 3 * SLOT + 4;
 		int arrowY = gridY + SLOT + (SLOT - ARROW_H) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, arrowX, arrowY, ARROW_U, ARROW_V, ARROW_W, ARROW_H, TEX, TEX);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, arrowX, arrowY, ARROW_U, ARROW_V, ARROW_W, ARROW_H, TEX, TEX);
 		int resultX = arrowX + ARROW_W + 4;
 		int resultY = gridY + SLOT;
 		this.drawSlot(graphics, resultX, resultY, grid.result(), true, grid.disabled(), mouseX, mouseY);
@@ -520,14 +522,14 @@ public class GuideBookScreen extends Screen {
 	private void drawSlot(GuiGraphicsExtractor graphics, int x, int y, ItemStack stack, boolean result, boolean disabled, int mouseX, int mouseY) {
 		boolean hover = !stack.isEmpty() && mouseX >= x && mouseY >= y && mouseX < x + SLOT && mouseY < y + SLOT;
 		int u = result ? RESULT_U : (hover ? SLOT_HOVER_U : SLOT_U);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, u, WIDGET_V, SLOT, SLOT, TEX, TEX);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, u, WIDGET_V, SLOT, SLOT, TEX, TEX);
 		if (!stack.isEmpty()) {
 			graphics.item(stack, x + 1, y + 1);
 			this.drawStackCount(graphics, stack, x, y);
 			this.hotspots.add(new Hotspot(x, y, SLOT, SLOT, null, stack, null));
 		}
 		if (disabled) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, DISABLED_U, WIDGET_V, SLOT, SLOT, TEX, TEX);
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, DISABLED_U, WIDGET_V, SLOT, SLOT, TEX, TEX);
 		}
 	}
 
@@ -553,8 +555,8 @@ public class GuideBookScreen extends Screen {
 		if (homeHover) {
 			graphics.fill(homeX - 1, iconY - 1, homeX + ICON + 1, iconY + ICON + 1, HOVER_FILL);
 		}
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, backX, iconY, BACK_U, WIDGET_V, ICON, ICON, TEX, TEX);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, homeX, iconY, HOME_U, WIDGET_V, ICON, ICON, TEX, TEX);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, backX, iconY, BACK_U, WIDGET_V, ICON, ICON, TEX, TEX);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, homeX, iconY, HOME_U, WIDGET_V, ICON, ICON, TEX, TEX);
 		if (this.history.isEmpty()) {
 			graphics.fill(backX, iconY, backX + ICON, iconY + ICON, 0x66805030);
 		}

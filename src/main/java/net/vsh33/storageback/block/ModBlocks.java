@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -39,11 +39,11 @@ public final class ModBlocks {
 
 	public static final Block FLINT_BLOCK = register("flint_block", Block::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
-					.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.TUFF),
+					.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.TUFF),
 			p -> p);
 	public static final Block SUGAR_CANE_BUNDLE = register("sugar_cane_bundle", RotatedPillarBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.BANJO)
-					.strength(0.5F).sound(SoundType.GRASS).ignitedByLava(),
+					.strength(0.5F).sound(BlockSoundSets.GRASS).ignitedByLava(),
 			p -> p.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 	public static final Block CHARCOAL_BLOCK = register("charcoal_block", Block::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASEDRUM)
@@ -51,23 +51,23 @@ public final class ModBlocks {
 			p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_COAL_BLOCK));
 	public static final Block GUNPOWDER_BLOCK = register("gunpowder_block", p -> new ColoredFallingBlock(new ColorRGBA(0xFF5A5A5A), p),
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.SNARE)
-					.strength(0.5F).sound(SoundType.SAND),
+					.strength(0.5F).sound(BlockSoundSets.SAND),
 			p -> p);
 	public static final Block BLAZE_ROD_BUNDLE = register("blaze_rod_bundle", RotatedPillarBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).instrument(NoteBlockInstrument.BELL)
-					.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.BONE_BLOCK).lightLevel(state -> 5),
+					.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.BONE_BLOCK).lightLevel(state -> 5),
 			p -> p.cookingFuel(COOKING_TIME_BLAZE_ROD_BUNDLE));
 	public static final Block LEATHER_BLOCK = register("leather_block", Block::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.GUITAR)
-					.strength(0.8F).sound(SoundType.WOOL).ignitedByLava(),
+					.strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava(),
 			p -> p);
 	public static final Block FEATHER_BLOCK = register("feather_block", SoftLandingBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.FLUTE)
-					.strength(0.5F).sound(SoundType.WOOL).ignitedByLava(),
+					.strength(0.5F).sound(BlockSoundSets.WOOL).ignitedByLava(),
 			p -> p);
 	public static final Block ENDER_PEARL_BLOCK = register("ender_pearl_block", EnderPearlBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.CHIME)
-					.strength(1.5F, 6.0F).sound(SoundType.AMETHYST)
+					.strength(1.5F, 6.0F).sound(BlockSoundSets.AMETHYST_BLOCK)
 					.noOcclusion().forceSolidOff()
 					.isValidSpawn((state, getter, pos, type) -> false)
 					.isRedstoneConductor((state, getter, pos) -> false)
@@ -76,7 +76,7 @@ public final class ModBlocks {
 			p -> p);
 	public static final Block ROTTEN_FLESH_BLOCK = register("rotten_flesh_block", Block::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.DIDGERIDOO)
-					.strength(0.5F).sound(SoundType.MUD),
+					.strength(0.5F).sound(BlockSoundSets.MUD),
 			p -> p.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Block CARROT_CRATE = crate("carrot_crate", MapColor.COLOR_ORANGE);
 	public static final Block POTATO_CRATE = crate("potato_crate", MapColor.SAND);
@@ -88,7 +88,7 @@ public final class ModBlocks {
 	private static Block crate(String name, MapColor color) {
 		return register(name, Block::new,
 				BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.BASS)
-						.strength(1.5F).sound(SoundType.WOOD).ignitedByLava(),
+						.strength(1.5F).sound(BlockSoundSets.WOOD).ignitedByLava(),
 				p -> p.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 	}
 
