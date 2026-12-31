@@ -8,9 +8,9 @@ A small Fabric mod for Minecraft **26.3** and **26.2** (backports for **1.21.1**
 * **Back** – recipes that turn vanilla blocks back into the items they are crafted from (Block of Quartz → 4 Nether Quartz, Bricks → 4 Bricks, ...).
 
 Every recipe was checked against the vanilla recipe list of both versions: none of them clash with an existing recipe, and nothing can be duplicated.
-English, Polish and Simplified Chinese translations.
+English, Polish, Simplified Chinese, German and French translations.
 
-A **Storage & Back Guide** is crafted shapeless from 1 Book and 1 Flint Block. Right-click it to open a read-only illustrated guidebook: a two-page spread with clickable categories and entries, item icons, and visible crafting recipes. It covers every storage block, the back recipes, and the config toggles (English, Polish and Simplified Chinese), and appears in the **Storage & Back** creative tab.
+A **Storage & Back Guide** is crafted shapeless from 1 Book and 1 Flint Block. Right-click it to open a read-only illustrated guidebook: a two-page spread with clickable categories and entries, item icons, and visible crafting recipes. It covers every storage block, the back recipes, and the config toggles (English, Polish, Simplified Chinese, German and French), and appears in the **Storage & Back** creative tab.
 
 ## Storage blocks
 
@@ -100,10 +100,10 @@ This is the `1.20.1` branch.
 ```
 ./gradlew build                                      # jar in build/libs, also runs the server game tests
 ./gradlew runGametest                                # server game tests
-xvfb-run -a ./gradlew runClientSmoke                 # real client: blocks, guide book crafting, guide book in English, Polish and Simplified Chinese; screenshots to /workspace/snb-backport/1.20.1
+xvfb-run -a ./gradlew runClientSmoke                 # real client: blocks, guide book crafting, guide book in English, Polish, Simplified Chinese, German and French; screenshots to /workspace/snb-backport/1.20.1
 # (the 1.21.4+ Fabric client game test API does not exist on 1.20.1, so this branch uses its own smoke test)
 python3 tools/gen_data.py      # regenerates blockstates, models, recipes, advancements, loot tables, tags, lang (also rebuilds the 9-pearl model)
-python3 tools/check_lang.py    # fails if zh_cn.json and en_us.json do not have the same keys (also run by ./gradlew build)
+python3 tools/check_lang.py    # fails if zh_cn.json, de_de.json, fr_fr.json and en_us.json do not have the same keys (also run by ./gradlew build)
 python3 tools/gen_pearl_model.py # just the Ender Pearl Block 3D model and texture
 python3 tools/gen_textures.py  # regenerates the block textures
 python3 tools/gen_icon.py      # regenerates the mod icon and the docs/icons table icons
