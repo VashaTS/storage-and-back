@@ -114,7 +114,7 @@ jar {
 
 tasks.register("checkLangKeys", Exec) {
 	group = "verification"
-	description = "Fails if zh_cn.json and other lang files do not have the same keys as en_us.json."
+	description = "Fails if zh_cn.json, de_de.json, fr_fr.json and other lang files do not have the same keys as en_us.json."
 	commandLine "python3", "tools/check_lang.py"
 }
 
