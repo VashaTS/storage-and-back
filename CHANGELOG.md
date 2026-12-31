@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.2
+* Added a complete Simplified Chinese translation (`zh_cn.json`) for items, blocks, the guide book, config screen and Mod Menu description. A build check fails if `zh_cn.json` and `en_us.json` do not have the same keys. Guide book wrapping treats Chinese text as breakable between characters.
+
 ## 1.3.1
 * Guide book: entry titles now wrap only between words. A title whose longest word does not fit next to the icon (for example the Polish "Blok netherowych brodawek") is written under the icon across the page instead of being cut mid-word. The text check now fails on any word that would be cut, in every title, heading and page, in English and Polish.
 

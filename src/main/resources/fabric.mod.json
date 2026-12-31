@@ -3,7 +3,7 @@
 	"id": "storageback",
 	"version": "${version}",
 	"name": "Storage & Back",
-	"description": "Storage blocks for flint, sugar cane, charcoal, gunpowder, blaze rods, leather, feathers, ender pearls, rotten flesh and crops, plus recipes that turn vanilla blocks back into their items. English and Polish translations.",
+	"description": "Storage blocks for flint, sugar cane, charcoal, gunpowder, blaze rods, leather, feathers, ender pearls, rotten flesh and crops, plus recipes that turn vanilla blocks back into their items. English, Polish and Simplified Chinese translations.",
 	"authors": [
 		"Vasha"
 	],
