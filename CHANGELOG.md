@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.4
+* Added complete German (`de_de.json`) and French (`fr_fr.json`) translations for items, blocks, the guide book, config screen and Mod Menu description. The language key check now also requires `de_de.json` and `fr_fr.json` to match `en_us.json`.
+
 ## 1.3.3
 * Added a complete Simplified Chinese translation (`zh_cn.json`) for items, blocks, the guide book, config screen and Mod Menu description. A build check fails if `zh_cn.json` and `en_us.json` do not have the same keys. Guide book wrapping treats Chinese text as breakable between characters.
 
