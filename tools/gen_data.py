@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates blockstates, models, item definitions, loot tables, recipes, recipe advancements, tags and lang files (English, Polish, Simplified Chinese).
+"""Generates blockstates, models, item definitions, loot tables, recipes, recipe advancements, tags and lang files (English, Polish, Simplified Chinese, German, French).
 Run from the repository root: python3 tools/gen_data.py  (textures: tools/gen_textures.py).
 The guide book texture is assets/storageback/textures/item/guide_book.png (not regenerated here)."""
 import json, os, shutil
@@ -39,6 +39,36 @@ ZH_BLOCKS = {
     "potato_crate": "马铃薯箱",
     "beetroot_crate": "甜菜根箱",
     "apple_crate": "苹果箱",
+}
+DE_BLOCKS = {
+    "flint_block": "Feuersteinblock",
+    "sugar_cane_bundle": "Zuckerrohrbündel",
+    "charcoal_block": "Holzkohleblock",
+    "gunpowder_block": "Schwarzpulverblock",
+    "blaze_rod_bundle": "Lohenrutenbündel",
+    "leather_block": "Lederblock",
+    "feather_block": "Federblock",
+    "ender_pearl_block": "Enderperlenblock",
+    "rotten_flesh_block": "Block aus verrottetem Fleisch",
+    "carrot_crate": "Karottenkiste",
+    "potato_crate": "Kartoffelkiste",
+    "beetroot_crate": "Rote-Bete-Kiste",
+    "apple_crate": "Apfelkiste",
+}
+FR_BLOCKS = {
+    "flint_block": "Bloc de silex",
+    "sugar_cane_bundle": "Botte de cannes à sucre",
+    "charcoal_block": "Bloc de charbon de bois",
+    "gunpowder_block": "Bloc de poudre à canon",
+    "blaze_rod_bundle": "Fagot de bâtons de Blaze",
+    "leather_block": "Bloc de cuir",
+    "feather_block": "Bloc de plumes",
+    "ender_pearl_block": "Bloc de perles de l'Ender",
+    "rotten_flesh_block": "Bloc de chair putréfiée",
+    "carrot_crate": "Caisse de carottes",
+    "potato_crate": "Caisse de pommes de terre",
+    "beetroot_crate": "Caisse de betteraves",
+    "apple_crate": "Caisse de pommes",
 }
 
 # vanilla block, result item, count, recipe-book category folder, extra condition option
@@ -93,6 +123,8 @@ def main():
     en = {"itemGroup.storageback.storageback": "Storage & Back"}
     pl = {"itemGroup.storageback.storageback": "Storage & Back"}
     zh = {"itemGroup.storageback.storageback": "存储与还原"}
+    de = {"itemGroup.storageback.storageback": "Storage & Back"}
+    fr = {"itemGroup.storageback.storageback": "Storage & Back"}
     tools = {}
     storage_tag = []
 
@@ -101,6 +133,8 @@ def main():
         en[f"block.{NS}.{bid}"] = en_name
         pl[f"block.{NS}.{bid}"] = pl_name
         zh[f"block.{NS}.{bid}"] = ZH_BLOCKS[bid]
+        de[f"block.{NS}.{bid}"] = DE_BLOCKS[bid]
+        fr[f"block.{NS}.{bid}"] = FR_BLOCKS[bid]
         tools.setdefault(tool, []).append(full)
         storage_tag.append(full)
 
@@ -223,6 +257,26 @@ def main():
         "config.storageback.back_recipes.tooltip": "所有将原版方块还原为对应物品的配方（石英块 → 4个下界石英，红砖块 → 4个红砖，……）。",
         "config.storageback.reload_note": "配方属于服务器数据：执行 /reload 或重新进入世界后生效。在服务器上请编辑该服务器的 config/storageback.json。",
         "modmenu.descriptionTranslation.storageback": "为燧石、甘蔗、木炭、火药、烈焰棒、皮革、羽毛、末影珍珠、腐肉和农作物提供存储方块，并加入将原版方块还原为对应物品的配方。",
+    })
+    de.update({
+        "config.storageback.title": "Storage & Back",
+        "config.storageback.category.recipes": "Rezepte",
+        "config.storageback.balancing_changes": "Balanceänderungen",
+        "config.storageback.balancing_changes.tooltip": "Rezepte, die die Vanilla-Balance ändern: Amethystblock → 4 Amethystscherben und Magmablock → 4 Magmacreme.",
+        "config.storageback.back_recipes": "Rückrezepte",
+        "config.storageback.back_recipes.tooltip": "Alle Rezepte, die Vanilla-Blöcke wieder in ihre Gegenstände verwandeln (Quarzblock → 4 Netherquarz, Ziegelsteine → 4 Ziegel, ...).",
+        "config.storageback.reload_note": "Rezepte sind Serverdaten: gilt nach /reload oder erneutem Betreten der Welt. Auf einem Server dort config/storageback.json bearbeiten.",
+        "modmenu.descriptionTranslation.storageback": "Lagerblöcke für Feuerstein, Zuckerrohr, Holzkohle, Schwarzpulver, Lohenruten, Leder, Federn, Enderperlen, verrottetes Fleisch und Feldfrüchte sowie Rezepte, die Vanilla-Blöcke wieder in ihre Gegenstände verwandeln.",
+    })
+    fr.update({
+        "config.storageback.title": "Storage & Back",
+        "config.storageback.category.recipes": "Recettes",
+        "config.storageback.balancing_changes": "Changements d'équilibrage",
+        "config.storageback.balancing_changes.tooltip": "Recettes qui modifient l'équilibrage vanilla : Bloc d'améthyste → 4 éclats d'améthyste et Bloc de magma → 4 crèmes de magma.",
+        "config.storageback.back_recipes": "Recettes inverses",
+        "config.storageback.back_recipes.tooltip": "Toutes les recettes qui reconvertissent les blocs vanilla en leurs objets (Bloc de quartz → 4 quartz du Nether, Briques → 4 briques, ...).",
+        "config.storageback.reload_note": "Les recettes sont des données du serveur : s'applique après /reload ou en rejoignant le monde. Sur un serveur, modifiez-y config/storageback.json.",
+        "modmenu.descriptionTranslation.storageback": "Blocs de stockage pour le silex, la canne à sucre, le charbon de bois, la poudre à canon, les bâtons de Blaze, le cuir, les plumes, les perles de l'Ender, la chair putréfiée et les cultures, plus des recettes qui reconvertissent les blocs vanilla en leurs objets.",
     })
     en.update({
         "item.storageback.guide_book": "Storage & Back Guide",
@@ -392,6 +446,118 @@ def main():
         "book.storageback.page.config.back": "默认开启。所有将原版方块还原为对应物品的配方，包括两项平衡性配方。",
         "book.storageback.page.config.how": "在 config 中编辑 storageback.json，或使用 Mod Menu，然后执行 /reload。",
     })
+    de.update({
+        "item.storageback.guide_book": "Storage-&-Back-Anleitung",
+        "item.storageback.guide_book.desc": "Eine Anleitung zu den neuen Blöcken und Rezepten",
+        "book.storageback.title_heading": "Storage & Back",
+        "book.storageback.intro": "Die neuen Lagerblöcke, die Rückrezepte und die Einstellungen.",
+        "book.storageback.heading.index": "Inhalt",
+        "book.storageback.heading.back": "Rückrezepte",
+        "book.storageback.heading.config": "Einstellungen",
+        "book.storageback.heading.crafting": "Herstellung",
+        "book.storageback.heading.uncrafting": "Zerlegen",
+        "book.storageback.heading.shapeless": "Formlos",
+        "book.storageback.category.storage": "Lagerblöcke",
+        "book.storageback.category.back": "Rückrezepte",
+        "book.storageback.category.config": "Einstellungen",
+        "book.storageback.disabled": "Derzeit in den Einstellungen deaktiviert.",
+        "book.storageback.balancing": "Balance-Rezept",
+        "book.storageback.see_also": "Siehe auch:",
+        "book.storageback.link.guide_recipe": "Anleitungsrezept",
+        "book.storageback.nav.index": "Inhalt",
+        "book.storageback.nav.back": "Zurück",
+        "book.storageback.status.on": "Derzeit aktiviert.",
+        "book.storageback.status.off": "Derzeit deaktiviert.",
+        "book.storageback.page.flint_block": "Ein steinähnlicher Block. Zum Abbauen wird eine Spitzhacke benötigt.\n\nZusammen mit einem Buch wird diese Anleitung hergestellt.",
+        "book.storageback.page.sugar_cane_bundle": "Lässt sich wie ein Stamm drehen.\nBrennbar. Kompostierbar.",
+        "book.storageback.page.charcoal_block": "Ofenbrennstoff: schmilzt 80 Gegenstände, genau wie ein Kohleblock.\nBrennbar.",
+        "book.storageback.page.gunpowder_block": "Fällt wie Sand.\nExplodiert nicht.",
+        "book.storageback.page.blaze_rod_bundle": "Lässt sich wie ein Stamm drehen.\nGibt etwas Licht ab (Stufe 5).\nOfenbrennstoff: schmilzt 108 Gegenstände.",
+        "book.storageback.page.leather_block": "Ein weicher, wollähnlicher Block mit Nähten.\nBrennbar.",
+        "book.storageback.page.feather_block": "Landen darauf verursacht nur 20 % Fallschaden, wie bei einem Strohballen.\nBrennbar.",
+        "book.storageback.page.ender_pearl_block": "Ein Haufen aus 9 sich berührenden Perlen (8 an den Ecken, 1 in der Mitte), zwischen denen man hindurchsehen kann.\n\nEnderperlen stapeln sich nur bis 16; dieser Block lagert 9 pro Platz.",
+        "book.storageback.page.rotten_flesh_block": "Praktischer Lagerblock für Monsterfarmen.\nKompostierbar.",
+        "book.storageback.page.carrot_crate": "Eine Holzkiste. Mit einer Axt abbauen.\nBrennbar. Kompostierbar.",
+        "book.storageback.page.potato_crate": "Eine Holzkiste. Mit einer Axt abbauen.\nBrennbar. Kompostierbar.",
+        "book.storageback.page.beetroot_crate": "Eine Holzkiste. Mit einer Axt abbauen.\nBrennbar. Kompostierbar.",
+        "book.storageback.page.apple_crate": "Eine Holzkiste. Mit einer Axt abbauen.\nBrennbar. Kompostierbar.",
+        "book.storageback.page.back.intro": "Mit * markierte Rezepte können deaktiviert werden.",
+        "book.storageback.page.back.quartz": "Gibt 4 Netherquarz.",
+        "book.storageback.page.back.amethyst": "Gibt 4 Amethystscherben.\n\nDies ist ein Balance-Rezept und kann in den Einstellungen ausgeschaltet werden.",
+        "book.storageback.page.back.clay": "Gibt 4 Tonklumpen.",
+        "book.storageback.page.back.glowstone": "Gibt 4 Leuchtsteinstaub.",
+        "book.storageback.page.back.snow": "Gibt 4 Schneebälle.",
+        "book.storageback.page.back.honeycomb": "Gibt 4 Honigwaben.",
+        "book.storageback.page.back.bricks": "Gibt 4 Ziegel.",
+        "book.storageback.page.back.nether_bricks": "Gibt 4 Netherziegel.",
+        "book.storageback.page.back.dripstone": "Gibt 4 Spitze Tropfsteine.",
+        "book.storageback.page.back.prismarine": "Gibt 4 Prismarinscherben.",
+        "book.storageback.page.back.prismarine_bricks": "Gibt 9 Prismarinscherben.",
+        "book.storageback.page.back.dark_prismarine": "Gibt 8 Prismarinscherben. Der schwarze Farbstoff geht verloren.",
+        "book.storageback.page.back.magma": "Gibt 4 Magmacreme.\n\nDies ist ein Balance-Rezept und kann in den Einstellungen ausgeschaltet werden.",
+        "book.storageback.page.back.sandstone": "Gibt 4 Sand.",
+        "book.storageback.page.back.red_sandstone": "Gibt 4 Roten Sand.",
+        "book.storageback.page.back.nether_wart": "Gibt 9 Netherwarzen.",
+        "book.storageback.page.config.balancing": "Balanceänderungen (standardmäßig an): Amethystblock → 4 Amethystscherben und Magmablock → 4 Magmacreme. Ausschalten entfernt nur diese beiden.",
+        "book.storageback.page.config.back": "Standardmäßig an. Jedes Rezept, das einen Vanilla-Block wieder in seine Gegenstände verwandelt, einschließlich der beiden Balance-Rezepte.",
+        "book.storageback.page.config.how": "storageback.json in config oder Mod Menu bearbeiten, dann /reload.",
+    })
+    fr.update({
+        "item.storageback.guide_book": "Guide Storage & Back",
+        "item.storageback.guide_book.desc": "Un guide des nouveaux blocs et recettes",
+        "book.storageback.title_heading": "Storage & Back",
+        "book.storageback.intro": "Les nouveaux blocs de stockage, les recettes inverses et les options.",
+        "book.storageback.heading.index": "Sommaire",
+        "book.storageback.heading.back": "Recettes inverses",
+        "book.storageback.heading.config": "Configuration",
+        "book.storageback.heading.crafting": "Fabrication",
+        "book.storageback.heading.uncrafting": "Défabrication",
+        "book.storageback.heading.shapeless": "Sans forme",
+        "book.storageback.category.storage": "Blocs de stockage",
+        "book.storageback.category.back": "Recettes inverses",
+        "book.storageback.category.config": "Configuration",
+        "book.storageback.disabled": "Actuellement désactivé dans la configuration.",
+        "book.storageback.balancing": "Recette d'équilibrage",
+        "book.storageback.see_also": "Voir aussi :",
+        "book.storageback.link.guide_recipe": "Recette du guide",
+        "book.storageback.nav.index": "Sommaire",
+        "book.storageback.nav.back": "Retour",
+        "book.storageback.status.on": "Actuellement activé.",
+        "book.storageback.status.off": "Actuellement désactivé.",
+        "book.storageback.page.flint_block": "Un bloc semblable à de la pierre. Il faut une pioche pour le miner.\n\nUtilisé avec un livre pour fabriquer ce guide.",
+        "book.storageback.page.sugar_cane_bundle": "S'oriente comme une bûche.\nInflammable. Compostable.",
+        "book.storageback.page.charcoal_block": "Combustible de fourneau : cuit 80 objets, comme un bloc de charbon.\nInflammable.",
+        "book.storageback.page.gunpowder_block": "Tombe comme le sable.\nN'explose pas.",
+        "book.storageback.page.blaze_rod_bundle": "S'oriente comme une bûche.\nÉmet un peu de lumière (niveau 5).\nCombustible de fourneau : cuit 108 objets.",
+        "book.storageback.page.leather_block": "Un bloc souple, semblable à de la laine, avec des coutures.\nInflammable.",
+        "book.storageback.page.feather_block": "Atterrir dessus n'inflige que 20 % des dégâts de chute, comme une botte de paille.\nInflammable.",
+        "book.storageback.page.ender_pearl_block": "Un amas de 9 perles qui se touchent (8 aux coins, 1 au centre) et entre lesquelles on peut voir.\n\nLes perles de l'Ender ne s'empilent que jusqu'à 16 ; ce bloc en stocke 9 par emplacement.",
+        "book.storageback.page.rotten_flesh_block": "Stockage pratique pour les fermes à créatures.\nCompostable.",
+        "book.storageback.page.carrot_crate": "Une caisse en bois. Minez-la avec une hache.\nInflammable. Compostable.",
+        "book.storageback.page.potato_crate": "Une caisse en bois. Minez-la avec une hache.\nInflammable. Compostable.",
+        "book.storageback.page.beetroot_crate": "Une caisse en bois. Minez-la avec une hache.\nInflammable. Compostable.",
+        "book.storageback.page.apple_crate": "Une caisse en bois. Minez-la avec une hache.\nInflammable. Compostable.",
+        "book.storageback.page.back.intro": "Les recettes marquées * peuvent être désactivées.",
+        "book.storageback.page.back.quartz": "Donne 4 quartz du Nether.",
+        "book.storageback.page.back.amethyst": "Donne 4 éclats d'améthyste.\n\nC'est une recette d'équilibrage, désactivable dans la configuration.",
+        "book.storageback.page.back.clay": "Donne 4 mottes d'argile.",
+        "book.storageback.page.back.glowstone": "Donne 4 poudres lumineuses.",
+        "book.storageback.page.back.snow": "Donne 4 boules de neige.",
+        "book.storageback.page.back.honeycomb": "Donne 4 rayons de miel.",
+        "book.storageback.page.back.bricks": "Donne 4 briques.",
+        "book.storageback.page.back.nether_bricks": "Donne 4 briques du Nether.",
+        "book.storageback.page.back.dripstone": "Donne 4 spéléothèmes pointus.",
+        "book.storageback.page.back.prismarine": "Donne 4 éclats de prismarine.",
+        "book.storageback.page.back.prismarine_bricks": "Donne 9 éclats de prismarine.",
+        "book.storageback.page.back.dark_prismarine": "Donne 8 éclats de prismarine. La teinture noire est perdue.",
+        "book.storageback.page.back.magma": "Donne 4 crèmes de magma.\n\nC'est une recette d'équilibrage, désactivable dans la configuration.",
+        "book.storageback.page.back.sandstone": "Donne 4 sable.",
+        "book.storageback.page.back.red_sandstone": "Donne 4 sable rouge.",
+        "book.storageback.page.back.nether_wart": "Donne 9 verrues du Nether.",
+        "book.storageback.page.config.balancing": "Changements d'équilibrage (activés par défaut) : Bloc d'améthyste → 4 éclats d'améthyste et Bloc de magma → 4 crèmes de magma. Les désactiver retire seulement ces deux recettes.",
+        "book.storageback.page.config.back": "Activé par défaut. Chaque recette qui reconvertit un bloc vanilla en ses objets, y compris les deux recettes d'équilibrage.",
+        "book.storageback.page.config.how": "Modifiez storageback.json dans config ou via Mod Menu, puis /reload.",
+    })
 
     # Custom 3D model for the Ender Pearl Block (deleted by the models rmtree above).
     import importlib.util, pathlib
@@ -405,6 +571,8 @@ def main():
     write(f"{A}/lang/en_us.json", en)
     write(f"{A}/lang/pl_pl.json", pl)
     write(f"{A}/lang/zh_cn.json", zh)
+    write(f"{A}/lang/de_de.json", de)
+    write(f"{A}/lang/fr_fr.json", fr)
 
 
 if __name__ == "__main__":
