@@ -17,7 +17,7 @@ import net.vsh33.storageback.client.GuideBookScreen;
 
 /**
  * Screenshots of the illustrated guide book: index, category lists and several
- * entries in English, Polish and Simplified Chinese, written to /workspace/snb-book2/. Also fails
+ * entries in English, Polish, Simplified Chinese, German and French, written to /workspace/snb-book2/. Also fails
  * if any page text overflows its column.
  */
 public class GuideBookScreenshotTest implements FabricClientGameTest {
@@ -98,6 +98,14 @@ public class GuideBookScreenshotTest implements FabricClientGameTest {
 			setLanguage(context, "zh_cn");
 			assertTextFits(context, "zh_cn");
 			captureBook(context, "zh");
+
+			setLanguage(context, "de_de");
+			assertTextFits(context, "de_de");
+			captureBook(context, "de");
+
+			setLanguage(context, "fr_fr");
+			assertTextFits(context, "fr_fr");
+			captureBook(context, "fr");
 		}
 	}
 
