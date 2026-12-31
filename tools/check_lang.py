@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fail if zh_cn.json (and any other lang file) does not have the same keys as en_us.json."""
+"""Fail if zh_cn.json, de_de.json, fr_fr.json (and any other lang file) do not have the same keys as en_us.json."""
 import json
 import sys
 from pathlib import Path
 
 LANG_DIR = Path("src/main/resources/assets/storageback/lang")
 EN_PATH = LANG_DIR / "en_us.json"
-ZH_PATH = LANG_DIR / "zh_cn.json"
+REQUIRED = ("zh_cn.json", "de_de.json", "fr_fr.json")
 
 
 def load(path: Path) -> dict:
@@ -20,8 +20,10 @@ def load(path: Path) -> dict:
 def main() -> None:
     if not EN_PATH.is_file():
         raise SystemExit(f"missing {EN_PATH}")
-    if not ZH_PATH.is_file():
-        raise SystemExit(f"missing {ZH_PATH}")
+    for name in REQUIRED:
+        path = LANG_DIR / name
+        if not path.is_file():
+            raise SystemExit(f"missing {path}")
 
     english = load(EN_PATH)
     english_keys = set(english)
@@ -36,9 +38,10 @@ def main() -> None:
         if missing or extra or empty:
             errors.append(f"{path.name}: missing={missing} extra={extra} empty={empty}")
 
-    zh = load(ZH_PATH)
-    if set(zh) != english_keys:
-        errors.append("zh_cn.json key set differs from en_us.json")
+    for name in REQUIRED:
+        data = load(LANG_DIR / name)
+        if set(data) != english_keys:
+            errors.append(f"{name} key set differs from en_us.json")
 
     if errors:
         raise SystemExit("Language key sets differ from en_us.json:\n" + "\n".join(errors))
