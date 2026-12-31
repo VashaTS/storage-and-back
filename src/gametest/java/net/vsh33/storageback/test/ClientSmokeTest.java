@@ -39,7 +39,7 @@ import net.vsh33.storageback.item.ModItems;
 /**
  * Client smoke test for the 1.21.1 / 1.20.1 backports (the Fabric client game test API only exists on 1.21.4+):
  * creates a world, checks that every recipe loaded, renders every block, crafts the guide book and opens the guide book
- * in English, Polish and Simplified Chinese. Screenshots go to -Dstorageback.smokeShots. Runs only with -Dstorageback.smoke=true.
+ * in English, Polish, Simplified Chinese, German and French. Screenshots go to -Dstorageback.smokeShots. Runs only with -Dstorageback.smoke=true.
  */
 public class ClientSmokeTest implements ClientModInitializer {
 	private static final AtomicInteger TICKS = new AtomicInteger();
@@ -260,7 +260,7 @@ public class ClientSmokeTest implements ClientModInitializer {
 		cmd("item replace entity @p hotbar.3 with storageback:flint_block");
 		waitTicks(40);
 		shot("ender_pearl_block_hand");
-		for (String lang : new String[]{"en_us", "pl_pl", "zh_cn"}) {
+		for (String lang : new String[]{"en_us", "pl_pl", "zh_cn", "de_de", "fr_fr"}) {
 			if (!lang.equals("en_us")) {
 				setLanguage(lang);
 			}
