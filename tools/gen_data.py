@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates blockstates, models, item definitions, loot tables, recipes, recipe advancements, tags and lang files.
+"""Generates blockstates, models, item definitions, loot tables, recipes, recipe advancements, tags and lang files (English, Polish, Simplified Chinese).
 Run from the repository root: python3 tools/gen_data.py  (textures: tools/gen_textures.py).
 The guide book texture is assets/storageback/textures/item/guide_book.png (not regenerated here)."""
 import json, os, shutil
@@ -25,6 +25,21 @@ BLOCKS = [
     ("beetroot_crate", "beetroot", "column", "axe", "Beetroot Crate", "Skrzynka buraków"),
     ("apple_crate", "apple", "column", "axe", "Apple Crate", "Skrzynka jabłek"),
 ]
+ZH_BLOCKS = {
+    "flint_block": "燧石块",
+    "sugar_cane_bundle": "甘蔗捆",
+    "charcoal_block": "木炭块",
+    "gunpowder_block": "火药块",
+    "blaze_rod_bundle": "烈焰棒捆",
+    "leather_block": "皮革块",
+    "feather_block": "羽毛块",
+    "ender_pearl_block": "末影珍珠块",
+    "rotten_flesh_block": "腐肉块",
+    "carrot_crate": "胡萝卜箱",
+    "potato_crate": "马铃薯箱",
+    "beetroot_crate": "甜菜根箱",
+    "apple_crate": "苹果箱",
+}
 
 # vanilla block, result item, count, recipe-book category folder, extra condition option
 BACK = [
@@ -77,6 +92,7 @@ def main():
 
     en = {"itemGroup.storageback.storageback": "Storage & Back"}
     pl = {"itemGroup.storageback.storageback": "Storage & Back"}
+    zh = {"itemGroup.storageback.storageback": "存储与还原"}
     tools = {}
     storage_tag = []
 
@@ -84,6 +100,7 @@ def main():
         full = f"{NS}:{bid}"
         en[f"block.{NS}.{bid}"] = en_name
         pl[f"block.{NS}.{bid}"] = pl_name
+        zh[f"block.{NS}.{bid}"] = ZH_BLOCKS[bid]
         tools.setdefault(tool, []).append(full)
         storage_tag.append(full)
 
@@ -197,6 +214,16 @@ def main():
         "config.storageback.reload_note": "Receptury to dane serwera: zmiana działa po /reload lub ponownym wejściu do świata. Na serwerze edytuj tam plik config/storageback.json.",
         "modmenu.descriptionTranslation.storageback": "Bloki do przechowywania krzemienia, trzciny cukrowej, węgla drzewnego, prochu, płomiennych różdżek, skóry, piór, pereł Kresu, zgniłego mięsa i warzyw oraz receptury zamieniające bloki z gry z powrotem w przedmioty.",
     })
+    zh.update({
+        "config.storageback.title": "存储与还原",
+        "config.storageback.category.recipes": "配方",
+        "config.storageback.balancing_changes": "平衡性调整",
+        "config.storageback.balancing_changes.tooltip": "会改变原版平衡的配方：紫水晶块 → 4个紫水晶碎片，以及岩浆块 → 4个岩浆膏。",
+        "config.storageback.back_recipes": "还原配方",
+        "config.storageback.back_recipes.tooltip": "所有将原版方块还原为对应物品的配方（石英块 → 4个下界石英，红砖块 → 4个红砖，……）。",
+        "config.storageback.reload_note": "配方属于服务器数据：执行 /reload 或重新进入世界后生效。在服务器上请编辑该服务器的 config/storageback.json。",
+        "modmenu.descriptionTranslation.storageback": "为燧石、甘蔗、木炭、火药、烈焰棒、皮革、羽毛、末影珍珠、腐肉和农作物提供存储方块，并加入将原版方块还原为对应物品的配方。",
+    })
     en.update({
         "item.storageback.guide_book": "Storage & Back Guide",
         "item.storageback.guide_book.desc": "A guide to the new blocks and recipes",
@@ -309,6 +336,62 @@ def main():
         "book.storageback.page.config.back": "Domyślnie włączone. Wszystkie receptury zamieniające blok z gry z powrotem w przedmioty, w tym obie balansujące.",
         "book.storageback.page.config.how": "Edytuj storageback.json w config albo Mod Menu, potem /reload.",
     })
+    zh.update({
+        "item.storageback.guide_book": "存储与还原指南",
+        "item.storageback.guide_book.desc": "介绍新方块与配方的指南",
+        "book.storageback.title_heading": "存储与还原",
+        "book.storageback.intro": "新的存储方块、还原配方，以及配置开关。",
+        "book.storageback.heading.index": "目录",
+        "book.storageback.heading.back": "还原配方",
+        "book.storageback.heading.config": "配置",
+        "book.storageback.heading.crafting": "合成",
+        "book.storageback.heading.uncrafting": "拆解",
+        "book.storageback.heading.shapeless": "无序合成",
+        "book.storageback.category.storage": "存储方块",
+        "book.storageback.category.back": "还原配方",
+        "book.storageback.category.config": "配置",
+        "book.storageback.disabled": "当前已在配置中禁用。",
+        "book.storageback.balancing": "平衡性配方",
+        "book.storageback.see_also": "另见：",
+        "book.storageback.link.guide_recipe": "指南合成配方",
+        "book.storageback.nav.index": "目录",
+        "book.storageback.nav.back": "返回",
+        "book.storageback.status.on": "当前已启用。",
+        "book.storageback.status.off": "当前已禁用。",
+        "book.storageback.page.flint_block": "类似石头的方块，需要用镐开采。\n\n可与书一起合成这本指南。",
+        "book.storageback.page.sugar_cane_bundle": "可像原木一样调整朝向。\n可燃，可堆肥。",
+        "book.storageback.page.charcoal_block": "熔炉燃料：可烧炼80个物品，与煤炭块相同。\n可燃。",
+        "book.storageback.page.gunpowder_block": "像沙子一样下落。\n不会爆炸。",
+        "book.storageback.page.blaze_rod_bundle": "可像原木一样调整朝向。\n会发出微光（亮度5）。\n熔炉燃料：可烧炼108个物品。",
+        "book.storageback.page.leather_block": "柔软如羊毛、带有缝线的方块。\n可燃。",
+        "book.storageback.page.feather_block": "落在上面只承受20%摔落伤害，与干草捆相同。\n可燃。",
+        "book.storageback.page.ender_pearl_block": "由9颗紧贴的末影珍珠组成（四角8颗，中心1颗），可以从缝隙中看过去。\n\n末影珍珠最多堆叠16个；此方块每个槽位可存放9个。",
+        "book.storageback.page.rotten_flesh_block": "方便存放刷怪塔的掉落物。\n可堆肥。",
+        "book.storageback.page.carrot_crate": "木箱，用斧开采。\n可燃，可堆肥。",
+        "book.storageback.page.potato_crate": "木箱，用斧开采。\n可燃，可堆肥。",
+        "book.storageback.page.beetroot_crate": "木箱，用斧开采。\n可燃，可堆肥。",
+        "book.storageback.page.apple_crate": "木箱，用斧开采。\n可燃，可堆肥。",
+        "book.storageback.page.back.intro": "标有 * 的配方可以关闭。",
+        "book.storageback.page.back.quartz": "获得4个下界石英。",
+        "book.storageback.page.back.amethyst": "获得4个紫水晶碎片。\n\n这是平衡性配方，可在配置中关闭。",
+        "book.storageback.page.back.clay": "获得4个黏土球。",
+        "book.storageback.page.back.glowstone": "获得4个荧石粉。",
+        "book.storageback.page.back.snow": "获得4个雪球。",
+        "book.storageback.page.back.honeycomb": "获得4个蜜脾。",
+        "book.storageback.page.back.bricks": "获得4个红砖。",
+        "book.storageback.page.back.nether_bricks": "获得4个下界砖。",
+        "book.storageback.page.back.dripstone": "获得4个滴水石锥。",
+        "book.storageback.page.back.prismarine": "获得4个海晶碎片。",
+        "book.storageback.page.back.prismarine_bricks": "获得9个海晶碎片。",
+        "book.storageback.page.back.dark_prismarine": "获得8个海晶碎片。黑色染料会损失。",
+        "book.storageback.page.back.magma": "获得4个岩浆膏。\n\n这是平衡性配方，可在配置中关闭。",
+        "book.storageback.page.back.sandstone": "获得4个沙子。",
+        "book.storageback.page.back.red_sandstone": "获得4个红沙。",
+        "book.storageback.page.back.nether_wart": "获得9个下界疣。",
+        "book.storageback.page.config.balancing": "平衡性调整（默认开启）：紫水晶块 → 4个紫水晶碎片，岩浆块 → 4个岩浆膏。关闭后只会移除这两项。",
+        "book.storageback.page.config.back": "默认开启。所有将原版方块还原为对应物品的配方，包括两项平衡性配方。",
+        "book.storageback.page.config.how": "在 config 中编辑 storageback.json，或使用 Mod Menu，然后执行 /reload。",
+    })
 
     # Custom 3D model for the Ender Pearl Block (deleted by the models rmtree above).
     import importlib.util, pathlib
@@ -321,6 +404,7 @@ def main():
 
     write(f"{A}/lang/en_us.json", en)
     write(f"{A}/lang/pl_pl.json", pl)
+    write(f"{A}/lang/zh_cn.json", zh)
 
 
 if __name__ == "__main__":

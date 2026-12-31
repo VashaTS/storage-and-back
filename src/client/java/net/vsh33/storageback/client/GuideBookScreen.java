@@ -366,14 +366,44 @@ public class GuideBookScreen extends Screen {
 		return (2 + lines * 9 + 8) / 9;
 	}
 
-	/** Every space-separated word is narrower than {@code width}, so Font.split never has to cut inside a word. */
+	/**
+	 * Latin words must fit whole, so Font.split never has to cut inside a word.
+	 * Chinese (and other CJK) text wraps between characters, so only each glyph must fit.
+	 */
 	public static boolean wordsFit(Font font, Component text, int width) {
 		for (String word : text.getString().split("[ \\n]+")) {
-			if (!word.isEmpty() && font.width(Component.literal(word).withStyle(text.getStyle())) > width) {
+			if (word.isEmpty()) {
+				continue;
+			}
+			if (containsCjk(word)) {
+				for (int i = 0; i < word.length(); ) {
+					int codePoint = word.codePointAt(i);
+					String glyph = new String(Character.toChars(codePoint));
+					if (font.width(Component.literal(glyph).withStyle(text.getStyle())) > width) {
+						return false;
+					}
+					i += Character.charCount(codePoint);
+				}
+			} else if (font.width(Component.literal(word).withStyle(text.getStyle())) > width) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	private static boolean containsCjk(String text) {
+		for (int i = 0; i < text.length(); ) {
+			int codePoint = text.codePointAt(i);
+			Character.UnicodeScript script = Character.UnicodeScript.of(codePoint);
+			if (script == Character.UnicodeScript.HAN
+					|| script == Character.UnicodeScript.HIRAGANA
+					|| script == Character.UnicodeScript.KATAKANA
+					|| script == Character.UnicodeScript.HANGUL) {
+				return true;
+			}
+			i += Character.charCount(codePoint);
+		}
+		return false;
 	}
 
 	private void drawLargeIcon(GuiGraphicsExtractor graphics, int x, int y, ItemStack stack, int mouseX, int mouseY) {
