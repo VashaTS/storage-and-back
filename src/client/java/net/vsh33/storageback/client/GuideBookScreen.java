@@ -621,7 +621,7 @@ public class GuideBookScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
-		if (event.button() == 0) {
+		if (event.isLeftMouse()) {
 			for (int i = this.hotspots.size() - 1; i >= 0; i--) {
 				Hotspot hotspot = this.hotspots.get(i);
 				if (hotspot.action != null && hotspot.contains(event.x(), event.y())) {

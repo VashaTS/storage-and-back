@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.5
+* Fixed left clicks on all guide book links, including the Home and Back buttons, on Minecraft 26.4.
+
 ## 1.3.4
 * Added complete German (`de_de.json`) and French (`fr_fr.json`) translations for items, blocks, the guide book, config screen and Mod Menu description. The language key check now also requires `de_de.json` and `fr_fr.json` to match `en_us.json`.
 
